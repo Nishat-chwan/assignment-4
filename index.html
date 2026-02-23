@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Job tracker | Login</title>
+      <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Manrope:wght@200..800&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Outfit:wght@100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<style>
+*{
+        font-family: "Geist", sans-serif;
+}
+</style>
+</head>
+<body class="min-h-screen max-w-4xl bg-base-200 mx-auto px-4">
+    <header class="pt-10 w-full mx-auto">
+
+    <h1 class="font-bold text-[#002C5C] text-2xl mb-6">
+      Job Application Tracker
+    </h1>
+<div class="flex flex-col sm:flex-row gap-4">
+
+  <!-- Total -->
+  <div class="bg-gray-100 p-5 rounded-xl shadow flex-1">
+    <p class="text-sm text-gray-600">Total</p>
+    <p id="totalCount" class="text-3xl font-bold text-blue-900 mt-2">0</p>
+  </div>
+
+  <!-- Interview -->
+  <div class="bg-gray-100 p-5 rounded-xl shadow flex-1">
+    <p class="text-sm text-gray-600">Interview</p>
+    <p id="interviewCount" class="text-3xl font-bold text-green-600 mt-2">0</p>
+  </div>
+
+  <!-- Rejected -->
+  <div class="bg-gray-100 p-5 rounded-xl shadow flex-1">
+    <p class="text-sm text-gray-600">Rejected</p>
+    <p id="rejectedCount" class="text-3xl font-bold text-red-500 mt-2">0</p>
+  </div>
+
+</div>
+    </header>
+<section class="mt-6 w-full flex justify-between items-center">
+  <h3 class="font-bold text-[#002C5C] text-2xl mb-6">
+    Available Jobs
+  </h3>
+  <p id="jobCount" class="text-xl text-gray-600">
+    0 jobs
+  </p>
+</section>
+
+<section class="flex flex-wrap justify-center sm:justify-start gap-3 px-4">
+  <button onclick="showOnly('job-card')" id="all-btn"
+    class="btn flex-1 sm:flex-none min-w-[90px] rounded-xl bg-white text-gray-700 border">
+    All
+  </button>
+
+  <button onclick="showOnly('interviewed')" id="interview-btn"
+    class="btn flex-1 sm:flex-none min-w-[90px] rounded-xl bg-white text-gray-700 border">
+    Interview
+  </button>
+
+  <button id="rejected-btn"
+    class="btn flex-1 sm:flex-none min-w-[90px] rounded-xl bg-white text-gray-700 border">
+    Rejected
+  </button>
+</section>
+
+<!-- .....................job................. -->
+
+<div id="jobsContainer" class="hidden grid grid-cols-1 mt-6 space-y-6">
+  <div class="bg-white shadow-md rounded-lg p-6 mb-4 flex flex-col">
+    <h3 class="text-xl font-semibold mb-1">Mobile First Corp</h3>
+    <p class="text-gray-700 mb-4">React Native Developer</p>
+    <p class="text-gray-500 mb-4">Remote • Full-time • $130,000 - $175,000</p>
+    <button class="apply-btn border border-blue-500 text-blue-600 px-4 py-2 rounded mb-3 w-fit hover:bg-blue-50 transition">
+      Not Applied
+    </button>
+    <p class="text-gray-600 mb-4 text-sm">
+      Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.
+    </p>
+    <div class="flex gap-2 mt-auto">
+      <button class="border border-green-500 text-green-600 px-4 py-2 rounded hover:bg-green-50 transition">
+        Interview
+      </button>
+      <button class="border border-red-500 text-red-600 px-4 py-2 rounded hover:bg-red-50 transition">
+        Rejected
+      </button>
+    </div>
+  </div>
+
+  <div class="bg-white shadow-md rounded-lg p-6 flex flex-col">
+    <h3 class="text-xl font-semibold mb-1">WebFlow Agency</h3>
+    <p class="text-gray-700 mb-4">Web Designer & Developer</p>
+    <p class="text-gray-500 mb-4">Los Angeles, CA • Part-time • $80,000 - $120,000</p>
+    <button class="apply-btn border border-blue-500 text-blue-600 px-4 py-2 rounded mb-3 w-fit hover:bg-blue-50 transition">
+      Not Applied
+    </button>
+    <p class="text-gray-600 mb-4 text-sm">Create stunning web experiences for high-profile clients. Must have portfolio and experience with modern web design trends.</p>
+    <div class="flex gap-2 mt-auto">
+      <button class="btn border border-green-500 text-green-600 px-4 py-2 rounded hover:bg-green-50 transition">
+        Interview
+      </button>
+      <button class="border border-red-500 text-red-600 px-4 py-2 rounded hover:bg-red-50 transition">
+        Rejected
+      </button>
+    </div>
+  </div>
+
+  <div class="bg-white shadow-md rounded-lg p-6 flex flex-col">
+    <h3 class="text-xl font-semibold mb-1">DataViz Solutions</h3>
+    <p class="text-gray-700 mb-4">Data Visualization Specialist</p>
+    <p class="text-gray-500 mb-4">Boston, CA • Part-time • $80,000 - $120,000</p>
+    <button class="apply-btn border border-blue-500 text-blue-600 px-4 py-2 rounded mb-3 w-fit hover:bg-blue-50 transition">
+      Not Applied
+    </button>
+    <p class="text-gray-600 mb-4 text-sm">Create stunning web experiences for high-profile clients. Must have portfolio and experience with modern web design trends.</p>
+    <div class="flex gap-2 mt-auto">
+      <button class="btn border border-green-500 text-green-600 px-4 py-2 rounded hover:bg-green-50 transition">
+        Interview
+      </button>
+      <button class="border border-red-500 text-red-600 px-4 py-2 rounded hover:bg-red-50 transition">
+        Rejected
+      </button>
+    </div>
+  </div>
+
+  <div class="bg-white shadow-md rounded-lg p-6 flex flex-col">
+    <h3 class="text-xl font-semibold mb-1">CloudFirst Inc</h3>
+    <p class="text-gray-700 mb-4">Backend Developer</p>
+    <p class="text-gray-500 mb-4">Seattle, WA•Full-time•$140,000 - $190,000</p>
+    <button class="apply-btn border border-blue-500 text-blue-600 px-4 py-2 rounded mb-3 w-fit hover:bg-blue-50 transition">
+      Not Applied
+    </button>
+    <p class="text-gray-600 mb-4 text-sm">Create stunning web experiences for high-profile clients. Must have portfolio and experience with modern web design trends.</p>
+    <div class="flex gap-2 mt-auto">
+      <button class="border border-green-500 text-green-600 px-4 py-2 rounded hover:bg-green-50 transition">
+        Interview
+      </button>
+      <button class="border border-red-500 text-red-600 px-4 py-2 rounded hover:bg-red-50 transition">
+        Rejected
+      </button>
+    </div>
+  </div>
+
+  <div class="bg-white shadow-md rounded-lg p-6 flex flex-col">
+    <h3 class="text-xl font-semibold mb-1">WebFlow Agency</h3>
+    <p class="text-gray-700 mb-4">Web Designer & Developer</p>
+    <p class="text-gray-500 mb-4">Los Angeles, CA • Part-time • $80,000 - $120,000</p>
+    <button class="apply-btn border border-blue-500 text-blue-600 px-4 py-2 rounded mb-3 w-fit hover:bg-blue-50 transition">
+      Not Applied
+    </button>
+    <p class="text-gray-600 mb-4 text-sm">Create stunning web experiences for high-profile clients. Must have portfolio and experience with modern web design trends.</p>
+    <div class="flex gap-2 mt-auto">
+      <button class="btn border border-green-500 text-green-600 px-4 py-2 rounded hover:bg-green-50 transition">
+        Interview
+      </button>
+      <button class="border border-red-500 text-red-600 px-4 py-2 rounded hover:bg-red-50 transition">
+        Rejected
+      </button>
+    </div>
+  </div>
+
+  <div class="bg-white shadow-md rounded-lg p-6 flex flex-col">
+    <h3 class="text-xl font-semibold mb-1">Innovation Labs</h3>
+    <p class="text-gray-700 mb-4">Ui/Ux Designer</p>
+    <p class="text-gray-500 mb-4">Los Angeles, CA • Part-time • $80,000 - $120,000</p>
+    <button class="apply-btn border border-blue-500 text-blue-600 px-4 py-2 rounded mb-3 w-fit hover:bg-blue-50 transition">
+      Not Applied
+    </button>
+    <p class="text-gray-600 mb-4 text-sm">Create stunning web experiences for high-profile clients. Must have portfolio and experience with modern web design trends.</p>
+    <div class="flex gap-2 mt-auto">
+      <button class="btn border border-green-500 text-green-600 px-4 py-2 rounded hover:bg-green-50 transition">
+        Interview
+      </button>
+      <button class="border border-red-500 text-red-600 px-4 py-2 rounded hover:bg-red-50 transition">
+        Rejected
+      </button>
+    </div>
+  </div>
+
+  <div class="bg-white shadow-md rounded-lg p-6 flex flex-col">
+    <h3 class="text-xl font-semibold mb-1">MegaCorp Dev</h3>
+    <p class="text-gray-700 mb-4">JS Developer</p>
+    <p class="text-gray-500 mb-4">Los Angeles, CA • Part-time • $80,000 - $120,000</p>
+    <button class="apply-btn border border-blue-500 text-blue-600 px-4 py-2 rounded mb-3 w-fit hover:bg-blue-50 transition">
+      Not Applied
+    </button>
+    <p class="text-gray-600 mb-4 text-sm">Create stunning web experiences for high-profile clients. Must have portfolio and experience with modern web design trends.</p>
+    <div class="flex gap-2 mt-auto">
+      <button class="btn border border-green-500 text-green-600 px-4 py-2 rounded hover:bg-green-50 transition">
+        Interview
+      </button>
+      <button class="border border-red-500 text-red-600 px-4 py-2 rounded hover:bg-red-50 transition">
+        Rejected
+      </button>
+    </div>
+  </div>
+
+  <div class="bg-white shadow-md rounded-lg p-6 flex flex-col">
+    <h3 class="text-xl font-semibold mb-1">StartupXYZ</h3>
+    <p class="text-gray-700 mb-4">Full Stack Engineer</p>
+    <p class="text-gray-500 mb-4">Los Angeles, CA • Part-time • $80,000 - $120,000</p>
+    <button class="apply-btn border border-blue-500 text-blue-600 px-4 py-2 rounded mb-3 w-fit hover:bg-blue-50 transition">
+      Not Applied
+    </button>
+    <p class="text-gray-600 mb-4 text-sm">Create stunning web experiences for high-profile clients. Must have portfolio and experience with modern web design trends.</p>
+    <div class="flex gap-2 mt-auto">
+      <button class="btn border border-green-500 text-green-600 px-4 py-2 rounded hover:bg-green-50 transition">
+        Interview
+      </button>
+      <button class="border border-red-500 text-red-600 px-4 py-2 rounded hover:bg-red-50 transition">
+        Rejected
+      </button>
+    </div>
+  </div>
+
+  <div class="bg-white shadow-md rounded-lg p-6 flex flex-col">
+    <h3 class="text-xl font-semibold mb-1">Tech Industry</h3>
+    <p class="text-gray-700 mb-4">Senior Frontend Developer</p>
+    <p class="text-gray-500 mb-4">Los Angeles, CA • Part-time • $80,000 - $120,000</p>
+    <button class="apply-btn border border-blue-500 text-blue-600 px-4 py-2 rounded mb-3 w-fit hover:bg-blue-50 transition">
+      Not Applied
+    </button>
+    <p class="text-gray-600 mb-4 text-sm">Create stunning web experiences for high-profile clients. Must have portfolio and experience with modern web design trends.</p>
+    <div class="flex gap-2 mt-auto">
+      <button class="btn border border-green-500 text-green-600 px-4 py-2 rounded hover:bg-green-50 transition">
+        Interview
+      </button>
+      <button class="border border-red-500 text-red-600 px-4 py-2 rounded hover:bg-red-50 transition">
+        Rejected
+      </button>
+    </div>
+  </div>
+</div>
+<div id="emptyState"
+     class=" mx-auto bg-gray-100 shadow-lg rounded-2xl 
+            mt-5 items-center flex flex-col
+            justify-center text-center px-6 py-10 min-h-[400px]">
+  <img src="jobs.png"alt="No jobs">
+  <p class="text-[#002C5C] font-bold text-xl sm:text-2xl">
+    No jobs available
+  </p>
+  <p class="text-sm text-gray-600 mt-2">
+    Check back soon for new job opportunities
+  </p>
+</div>
+<script src="script/all.js"></script>
+
+</body>
+</html>
